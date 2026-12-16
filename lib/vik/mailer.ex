@@ -71,7 +71,7 @@ defmodule Vik.Mailer do
   end
 
   defp to_html(markdown) do
-    Earmark.as_html!(markdown)
+    MDEx.to_html!(markdown)
   end
 
   defp build_relay_opts do    
