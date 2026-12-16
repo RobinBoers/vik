@@ -16,8 +16,6 @@ defmodule Vik.Scry do
   disabled. See `enabled?/0`.
   """
 
-  require Logger
-
   @type history :: %{
           revisions: [revision()],
           pending: non_neg_integer()
