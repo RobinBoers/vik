@@ -19,8 +19,6 @@ defmodule VikWeb.ShardLive do
   import VikWeb.CodeMirror, only: [codemirror: 1]
   import VikWeb.LogLive, only: [terminal: 1]
 
-  require Logger
-
   on_mount VikWeb.Auth
   on_mount {VikWeb.SystemHandler, :static}
 
