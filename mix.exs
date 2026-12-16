@@ -64,16 +64,16 @@ defmodule Vik.MixProject do
       {:decorator, "~> 1.3"},
       {:typedstruct, "~> 0.5.3"},
       {:structo, "~> 0.2.0"},
-      {:req, "~> 0.5.10"},
+      {:req, "~> 0.7"},
       {:gen_smtp, "~> 1.2"},
-      {:earmark, "~> 1.4"},
+      {:mdex, "~> 0.15"},
       {:nym, "~> 0.0.1-rc2"},
 
       # For documentation :)
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
 
       # Useful in Shards
-      {:wallaby, "~> 0.30.0"},
+      {:wallaby, "~> 0.31.0"},
       {:nimble_csv, "~> 1.3"},
       {:nimble_options, "~> 1.1"}
     ]
