@@ -34,6 +34,9 @@ config :tailwind,
     cd: Path.expand("../assets", __DIR__)
   ]
 
+# Fixes CPU-incompatibilities between builder and runner.
+config :mdex_native, use_legacy_artifacts: true
+
 config :logger, :console,
   format: "$time $metadata[$level] $message\n",
   metadata: [:request_id]
