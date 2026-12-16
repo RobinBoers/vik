@@ -82,7 +82,7 @@ FROM ${RUNNER_IMAGE}
 RUN --mount=type=bind,from=chrome,source=/opt/chrome/deb.deps,target=/tmp/deb.deps \
   apt-get update \
   && apt-get install -y --no-install-recommends \
-    libstdc++6 openssl libncurses6 ca-certificates tzdata \
+    libstdc++6 openssl libncurses6 libsctp1 ca-certificates tzdata \
   && apt-get satisfy -y --no-install-recommends "$(paste -sd, /tmp/deb.deps)" \
   && rm -rf /var/lib/apt/lists/*
 
