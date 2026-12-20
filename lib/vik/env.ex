@@ -80,7 +80,7 @@ defmodule Vik.Env do
 
     case Vik.DotEnv.parse(data) do
       %{^key => value} -> {:ok, value}
-      _ -> {:error, %Vik.ValueNotDefined{}}
+      _ -> {:error, %Vik.ValueNotDefined{key: key}}
     end
   end
 
@@ -97,7 +97,7 @@ defmodule Vik.Env do
 
     case Vik.DotEnv.parse(data) do
       %{^key => value} -> {:ok, value}
-      _ -> {:error, %Vik.SecretNotDefined{}}
+      _ -> {:error, %Vik.SecretNotDefined{key: key}}
     end
   end
 
