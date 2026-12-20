@@ -4,6 +4,8 @@ defmodule Vik.ShardNotFound do
   """
   defexception [:slug, plug_status: 404]
 
+  @type t :: %__MODULE__{}
+
   @impl true
   def exception(%Vik.Shard{} = shard) do
     %__MODULE__{slug: shard.slug}

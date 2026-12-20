@@ -4,6 +4,8 @@ defmodule Vik.ValueNotDefined do
   """
   defexception [:key, plug_status: 404]
 
+  @type t :: %__MODULE__{}
+
   @impl true
   def exception(key) when is_binary(key) do
     %__MODULE__{key: key}

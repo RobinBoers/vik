@@ -4,6 +4,8 @@ defmodule Vik.EnvNotLoaded do
   """
   defexception [plug_status: 404]
 
+  @type t :: %__MODULE__{}
+
   @impl true
   def message(%__MODULE__{}), do: "Environment is not loaded"
 end
