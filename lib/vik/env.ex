@@ -68,7 +68,7 @@ defmodule Vik.Env do
   end
 
   @spec fetch_value(key()) :: {:ok, value()}
-    | {:error, Vik.EnvNotLoaded.t() | Vik.SecretNotDefined.t()}
+    | {:error, Vik.EnvNotLoaded.t() | Vik.ValueNotDefined.t()}
 
   def fetch_value(key) when is_atom(key) do
     key |> Atom.to_string() |> fetch_value()
