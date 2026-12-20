@@ -71,7 +71,7 @@ defmodule Vik.Env do
     | {:error, Vik.EnvNotLoaded.t() | Vik.SecretNotDefined.t()}
 
   def fetch_value(key) when is_atom(key) do
-    key |> Atom.to_string() |> fetch_secret()
+    key |> Atom.to_string() |> fetch_value()
   end
 
   def fetch_value(key) do
