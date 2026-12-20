@@ -1,5 +1,7 @@
 import Config
 
+require Logger
+
 # config/runtime.exs is executed for all environments, including
 # during releases. It is executed after compilation and before the
 # system starts, so it is typically used to load production configuration
@@ -43,8 +45,6 @@ case {System.get_env("SCRY_ENDPOINT"), System.get_env("SCRY_TOKEN")} do
     :ok
 
   {endpoint, nil} when is_binary(endpoint) ->
-    require Logger
-
     Logger.warning("""
     SCRY_ENDPOINT is set, but SCRY_TOKEN is missing.
     Scry integration will be disabled.
@@ -59,6 +59,23 @@ case {System.get_env("SCRY_ENDPOINT"), System.get_env("SCRY_TOKEN")} do
       System.put_env("SCRY_WEBHOOK", "#{endpoint}/webhook/#{secret}")
     end
 end
+
+env_path = System.get_env("ENV_PATH")
+secrets_path = System.get_env("SECRETS_PATH", env_path)
+
+if is_nil(env_path) and is_nil(secrets_path) do
+  Logger.warning("""
+  Both ENV_PATH and SECRETS_PATH are unset, `Vik.Env` will be disabled.
+  """)
+end
+
+if is_nil(env_path) and not is_nil(secrets_path) do
+  Logger.warning("""
+  ENV_PATH is empty but SECRETS_PATH is set, `Vik.Env` will be disabled
+  for plain values but not for secrets.
+  """)
+
+config :vik, Vik.Env, [env_path: env_path, secrets_path: secrets_path]
 
 # ## Using releases
 #

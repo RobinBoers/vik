@@ -64,6 +64,7 @@ defmodule Vik.MixProject do
       {:decorator, "~> 1.3"},
       {:typedstruct, "~> 0.5.3"},
       {:structo, "~> 0.2.0"},
+      {:try, "~> 0.1.1"},
       {:req, "~> 0.7"},
       {:gen_smtp, "~> 1.2"},
       {:mdex, "~> 0.15"},
