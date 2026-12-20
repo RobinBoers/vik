@@ -74,6 +74,7 @@ if is_nil(env_path) and not is_nil(secrets_path) do
   ENV_PATH is empty but SECRETS_PATH is set, `Vik.Env` will be disabled
   for plain values but not for secrets.
   """)
+end
 
 config :vik, Vik.Env, [env_path: env_path, secrets_path: secrets_path]
 
