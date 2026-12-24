@@ -5,24 +5,18 @@ defmodule Vik.Shard do
 
   They can define compile-time dependencies on other shards.
   """
-  use Ecto.Schema
+  use TypedEctoSchema
 
   import Ecto.Changeset
 
   @derive {Jason.Encoder, only: [:slug, :source_code]}
-  schema "shards" do
+  typed_schema "shards" do
     field :slug, :string
     field :title, :string
     field :source_code, :string
 
     timestamps()
   end
-
-  @type t :: %__MODULE__{
-          slug: String.t(),
-          title: String.t(),
-          source_code: String.t()
-        }
 
   # Would conflict with native Vik routers, essentially
   # making the Shard uneditable.

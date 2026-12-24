@@ -63,6 +63,7 @@ defmodule Vik.MixProject do
       {:bandit, "~> 1.5"},
       {:decorator, "~> 1.3"},
       {:typedstruct, "~> 0.5.3"},
+      {:typed_ecto_schema, "~> 0.5.0"},
       {:structo, "~> 0.2.0"},
       {:try, "~> 0.1.1"},
       {:req, "~> 0.7"},
